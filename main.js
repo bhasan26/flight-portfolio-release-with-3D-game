@@ -279,14 +279,6 @@ async function initializeThreeScene(loadScene = () => import('./three-scene.js')
 // CSP is `script-src 'self'` (no 'unsafe-inline'), which blocks inline handlers
 // outright, so they have to be bound from this module instead.
 function setupStaticActions() {
-  const takeoffCta = document.getElementById('takeoff-cta');
-  if (takeoffCta) {
-    takeoffCta.addEventListener('click', () => {
-      playSynthAudio('click');
-      navigateToSection('experience');
-    });
-  }
-
   document.querySelectorAll('[data-nav-section]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

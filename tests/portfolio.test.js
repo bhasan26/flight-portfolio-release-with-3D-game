@@ -167,6 +167,26 @@ test('copy-link controls copy the exact project URL and show a selectable fallba
   assert.equal(window.scrolledTo, 'projects');
 });
 
+test('homepage actions navigate, download the boarding pass PDF, and link to the same profiles as Contact', t => {
+  const window = app(t);
+  const { document } = window;
+  window.app.setupStaticActions();
+  window.app.setupPortfolioRoutes();
+  const home = document.getElementById('departure');
+  for (const section of ['projects', 'arrival']) {
+    home.querySelector(`a[href="#${section}"]`).click();
+    assert.equal(window.location.hash, `#${section}`);
+    assert.equal(window.scrolledTo, section);
+  }
+  const preview = home.querySelector('.boarding-pass a');
+  assert.equal(home.querySelector('a[download]').href, preview.href);
+  assert.equal(preview.target, '_blank');
+  for (const domain of ['github.com', 'www.linkedin.com']) {
+    const selector = `a[href^="https://${domain}/"]`;
+    assert.equal(home.querySelector(selector).href, document.getElementById('arrival').querySelector(selector).href);
+  }
+});
+
 test('compact navigation is inert when closed, selects every section, and closes on Escape', t => {
   const window = app(t, { compact: true });
   window.app.setupScrollControls();
