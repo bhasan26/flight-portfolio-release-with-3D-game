@@ -78,6 +78,16 @@ const projectSpecs = {
     github: "https://thewhitworthian.news/20482/sports/eyes-on-the-prize-pirates-eye-the-nwc-title-after-regular-season-success/",
     buttonText: "READ FULL ARTICLE"
   },
+  "facial-recognition-security": {
+    badge: "SPEC-08 · RESEARCH PAPER",
+    title: "Generative AI and Facial Recognition Security",
+    details: `<div class="article-preview-container"><p>Matching a face to a stored image does not prove the person is in front of the camera. In this literature review, I examine how liveness checks and deepfake detectors can spot impersonation attempts, and why a second authentication factor matters when those checks fail.</p>
+      <p class="article-meta-info">Bilal Hasan · Whitworth University · 2026</p></div>`,
+    detailsLabel: "RESEARCH SUMMARY",
+    stackLabel: "TOPICS",
+    stack: ["Liveness detection", "Deepfake detection", "Multifactor authentication"],
+    buttonText: "READ PAPER (PDF)"
+  },
   gdg: {
     badge: "SPEC-06",
     title: "GDG on Campus",
@@ -967,7 +977,9 @@ function setupProjectModals() {
     const trigger = card.querySelector('button');
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-controls', modal.id);
-    trigger.setAttribute('aria-label', `Inspect ${card.querySelector('h3').textContent}`);
+    if (!trigger.hasAttribute('aria-label')) {
+      trigger.setAttribute('aria-label', `Inspect ${card.querySelector('h3').textContent}`);
+    }
     const projId = card.getAttribute('data-project');
     const open = () => {
       playSynthAudio('click');
@@ -976,6 +988,8 @@ function setupProjectModals() {
       if (specs) {
         modalBadge.textContent = specs.badge;
         modalTitle.textContent = specs.title.toUpperCase();
+        modal.querySelector('.spec-left h4').textContent = `// ${specs.detailsLabel || 'DESIGN DETAILS'}`;
+        modal.querySelector('.spec-right h4').textContent = `// ${specs.stackLabel || 'INTEGRATION STACK'}`;
         renderContent(modalDetails, specs.details);
         
         modalStack.replaceChildren();
@@ -986,7 +1000,7 @@ function setupProjectModals() {
           modalStack.appendChild(b);
         });
         
-        modalGithub.href = specs.github;
+        modalGithub.href = specs.github || card.querySelector('.project-case-link').href;
         const buttonSpan = modalGithub.querySelector('span');
         if (buttonSpan) {
           buttonSpan.textContent = specs.buttonText || "GITHUB REPOSITORY";

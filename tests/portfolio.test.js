@@ -122,6 +122,24 @@ test('direct project and story links populate the right dialog and close without
   }
 });
 
+test('the research card and its shared summary open the same PDF', t => {
+  const window = app(t, { hash: '#project/facial-recognition-security' });
+  window.app.setupProjectModals();
+  window.app.setupPortfolioRoutes();
+  const { document } = window;
+  const paper = document.querySelector('[data-project="facial-recognition-security"] a');
+  const action = document.getElementById('modal-project-github');
+  assert.match(paper.href, /\.pdf$/);
+  assert.equal(action.href, paper.href);
+  assert.match(action.textContent, /READ PAPER/);
+  assert.match(document.querySelector('#project-modal .spec-left h4').textContent, /RESEARCH SUMMARY/);
+
+  document.getElementById('close-modal-btn').click();
+  document.querySelector('[data-project="braillience"] button').click();
+  assert.match(action.href, /github\.com/);
+  assert.match(document.querySelector('#project-modal .spec-left h4').textContent, /DESIGN DETAILS/);
+});
+
 test('copy-link controls copy the exact project URL and show a selectable fallback if denied', async t => {
   const window = app(t);
   window.app.setupProjectModals();
