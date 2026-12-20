@@ -1318,10 +1318,33 @@ body.loading-state {
   color: var(--cyan);
 }
 
+#honors {
+  scroll-margin-top: 112px;
+}
+
+.honors-list,
 .leadership-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.honors-list {
+  list-style: none;
+  gap: 20px 24px;
+}
+
+.honors-list li {
+  padding-left: 14px;
+  border-left: 2px solid var(--green);
+}
+
+.honors-list p {
+  margin-top: 5px;
+}
+
+.leadership-cards > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .lead-item {
@@ -2095,7 +2118,7 @@ body.animations-paused *, body.animations-paused *::before, body.animations-paus
 }
 @media (max-width: 767px) {
   .portfolio-section { padding: 100px 16px 60px; }
-  .projects-grid, .skills-categories, .leadership-cards { grid-template-columns: minmax(0, 1fr); }
+  .projects-grid, .skills-categories, .honors-list, .leadership-cards { grid-template-columns: minmax(0, 1fr); }
   .story-card { flex-basis: 100%; }
   .braillience-cover { aspect-ratio: 3 / 1; }
   .welcome-block { padding: clamp(14px, 5vw, 24px); }

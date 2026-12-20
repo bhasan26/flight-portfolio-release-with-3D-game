@@ -309,6 +309,8 @@ function setupStaticActions() {
   });
 }
 
+const sectionTargets = '.portfolio-section, #honors';
+
 function navigateToSection(id, { updateHistory = true, immediate = false } = {}) {
   if (threeSceneInstance?.gameActive) return;
   if (portfolioRouter && updateHistory) {
@@ -316,7 +318,7 @@ function navigateToSection(id, { updateHistory = true, immediate = false } = {})
     return;
   }
   const section = document.getElementById(id);
-  if (!section?.classList.contains('portfolio-section')) return;
+  if (!section?.matches(sectionTargets)) return;
   section.scrollIntoView({ behavior: immediate || animationsPaused || prefersReducedMotion ? 'instant' : 'smooth' });
   section.tabIndex = -1;
   section.focus({ preventScroll: true });
@@ -356,7 +358,7 @@ function setupMotionControls() {
 
 function setupPortfolioRoutes() {
   portfolioRouter = createPortfolioRouter(window, {
-    sections: [...document.querySelectorAll('.portfolio-section')].map(section => section.id),
+    sections: [...document.querySelectorAll(sectionTargets)].map(section => section.id),
     projects: projectRoutes.keys(),
     stories: storyRoutes.keys(),
     onRoute(route) {

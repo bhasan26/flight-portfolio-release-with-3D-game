@@ -187,6 +187,13 @@ test('homepage actions navigate, download the boarding pass PDF, and link to the
   }
 });
 
+test('a direct honors link focuses the scholarship section within Skills & Leadership', t => {
+  const window = app(t, { hash: '#honors' });
+  window.app.setupPortfolioRoutes();
+  assert.equal(window.scrolledTo, 'honors');
+  assert.equal(window.document.activeElement, window.document.querySelector('#controls #honors'));
+});
+
 test('compact navigation is inert when closed, selects every section, and closes on Escape', t => {
   const window = app(t, { compact: true });
   window.app.setupScrollControls();
