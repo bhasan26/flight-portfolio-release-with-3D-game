@@ -242,12 +242,6 @@ body.loading-state {
   transition: var(--transition-fast);
 }
 
-.nav-btn .nav-num {
-  color: var(--text-muted);
-  font-size: 9px;
-  margin-right: 4px;
-}
-
 .nav-btn:hover {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-primary);
@@ -2418,8 +2412,8 @@ body.animations-paused *, body.animations-paused *::before, body.animations-paus
 .cricket-feature { display: flex; flex-direction: column; padding: 0; }
 .cricket-hero { order: -1; border-top: 0; border-bottom: 1px solid var(--border-glass); }
 @media (min-width: 1200px) and (max-width: 1399px) {
-  .hud-nav .nav-num { display: none; }
-  .hud-nav .nav-btn { flex-shrink: 0; }
+  .hud-nav { gap: 4px; }
+  .hud-nav .nav-btn { flex-shrink: 0; padding-inline: 5px; }
 }
 
 .cricket-innings-header { margin: 48px 0 24px; }

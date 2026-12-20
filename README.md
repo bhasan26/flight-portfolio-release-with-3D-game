@@ -56,7 +56,7 @@ Share a section with `#projects`, an individual project with `#project/braillien
 
 ## Flight and reading controls
 
-- Start **Manual Flight** from the navigation menu. Steer with WASD, arrow keys, or the direction pad shown on touch devices and narrow screens. Hold two directions to fly diagonally.
+- Select **Play Flight Game** from the navigation menu. Steer with WASD, arrow keys, or the direction pad shown on touch devices and narrow screens. Hold two directions to fly diagonally.
 - **Pause / Resume** (or P) freezes flight position and fuel use. Changing tabs or leaving the window pauses the flight until explicitly resumed. **Restart** resets the flight and fuel while preserving the high score; **Exit Flight** (or Escape) returns to the portfolio. The same controls remain available after running out of fuel.
 - Stories show reading estimates at 200 words per minute and a sticky reading progress bar. Progress is based on scroll position; a story that fits entirely in view shows 100%.
 - **Pause Animations** is available at the bottom left and inside story dialogs. It stops decorative CSS effects, title scrambling, radar sweeps, and background 3D movement. The choice is saved locally when storage is available, and defaults to paused for reduced-motion users. Explicit gameplay has its own pause control.
