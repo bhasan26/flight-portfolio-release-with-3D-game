@@ -71,15 +71,16 @@ const projectSpecs = {
     github: "https://github.com/bhasan26/Text-to-audio"
   },
   whitworthian: {
-    badge: "SPEC-05",
+    badge: "THE WHITWORTHIAN · MARCH 2026",
+    detailsLabel: "ARTICLE EXCERPT",
+    stackLabel: "TOPICS",
     title: "NWC Basketball Feature",
     details: `<div class="article-preview-container"><img class="article-preview-image" src="/whitworthian-basketball.jpg" alt="Whitworth Basketball" /><blockquote class="article-quote">"The Northwest Conference (NWC) tournament is just around the corner, and the Whitworth men’s basketball team is focused and has one goal: to bring the trophy home. The Whitworth Pirates are currently ranked first heading into the tournament after winning the regular season NWC title..."</blockquote><p class="article-meta-info">Published in <strong>The Whitworthian</strong> &bull; March 2026</p></div>`,
     stack: ["Journalism", "Sports Writing", "Editorial"],
-    github: "https://thewhitworthian.news/20482/sports/eyes-on-the-prize-pirates-eye-the-nwc-title-after-regular-season-success/",
     buttonText: "READ FULL ARTICLE"
   },
   "facial-recognition-security": {
-    badge: "SPEC-08 · RESEARCH PAPER",
+    badge: "RESEARCH PAPER · 2026",
     title: "Generative AI and Facial Recognition Security",
     details: `<div class="article-preview-container"><p>Matching a face to a stored image does not prove the person is in front of the camera. In this literature review, I examine how liveness checks and deepfake detectors can spot impersonation attempts, and why a second authentication factor matters when those checks fail.</p>
       <p class="article-meta-info">Bilal Hasan · Whitworth University · 2026</p></div>`,
@@ -302,9 +303,8 @@ function setupStaticActions() {
     });
   });
 
-  // Link previews sit inside clickable cards — opening the external link must
-  // not also pop the card's modal.
-  document.querySelectorAll('.link-preview-box, .project-case-link').forEach(link => {
+  // Direct links inside project cards should bypass the details dialog.
+  document.querySelectorAll('.project-case-link').forEach(link => {
     link.addEventListener('click', (e) => e.stopPropagation());
   });
 }
@@ -357,6 +357,7 @@ function setupMotionControls() {
 }
 
 function setupPortfolioRoutes() {
+  let initialRoute = true;
   portfolioRouter = createPortfolioRouter(window, {
     sections: [...document.querySelectorAll(sectionTargets)].map(section => section.id),
     projects: projectRoutes.keys(),
@@ -366,7 +367,7 @@ function setupPortfolioRoutes() {
       portfolioDialogs.forEach(dialog => dialog.close({ notify: false, restoreFocus: false }));
       if (route.type === 'section') {
         document.title = pageTitle;
-        navigateToSection(route.id, { updateHistory: false });
+        navigateToSection(route.id, { updateHistory: false, immediate: initialRoute });
       } else {
         const isProject = route.type === 'project';
         const card = document.querySelector(`[data-${route.type}="${route.id}"]`);
@@ -376,6 +377,7 @@ function setupPortfolioRoutes() {
     }
   });
   portfolioRouter.start();
+  initialRoute = false;
 }
 
 // 2c. The left HUD's ENGINE N1 instrument shows weekly GitHub activity.
@@ -425,6 +427,7 @@ function setupSolarReadout() {
 function setupScrollControls() {
   const scrollContainer = document.getElementById('scroll-main');
   const navButtons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('.portfolio-section');
   const altitudeVal = document.getElementById('hud-altitude');
   const altitudeBar = document.getElementById('hud-altitude-bar');
   const speedVal = document.getElementById('hud-speed');
@@ -520,21 +523,17 @@ function setupScrollControls() {
     targetAirspeed = 320 + Math.min(scrollDelta * 6, 260);
     
     // 3. Highlight current active section HUD button
-    const sections = ['departure', 'experience', 'projects', 'stories', 'cricket', 'controls', 'arrival'];
     let currentActive = 'departure';
     
     const viewportHeight = window.innerHeight;
     
-    sections.forEach(secId => {
-      const el = document.getElementById(secId);
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= viewportHeight / 2 && rect.bottom >= viewportHeight / 2) {
-          currentActive = secId;
-        }
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= viewportHeight / 2 && rect.bottom >= viewportHeight / 2) {
+        currentActive = section.id;
       }
     });
-    
+
     if (currentActive !== activeSection) {
       activeSection = currentActive;
       
@@ -568,6 +567,9 @@ function setupScrollControls() {
       } else if (activeSection === 'projects') {
         statusIndicator.textContent = "HANGAR GATES OPEN";
         statusIndicator.className = "brand-title fids-font text-amber glow-amber";
+      } else if (activeSection === 'research') {
+        statusIndicator.textContent = "FLIGHT LIBRARY OPEN";
+        statusIndicator.className = "brand-title fids-font text-cyan glow-text";
       } else if (activeSection === 'stories') {
         statusIndicator.textContent = "FLIGHT JOURNAL OPEN";
         statusIndicator.className = "brand-title fids-font text-cyan glow-text";
@@ -857,16 +859,17 @@ function flipText(element, finalString) {
   activeFlips.set(element, interval);
 }
 
-// 7. Hangar Modals
+// 7. Project and publication dialogs
 function setupProjectModals() {
-  const blueprintCards = document.querySelectorAll('.project-blueprint-card');
+  const cards = document.querySelectorAll('[data-project]');
+  let returnSection;
   const modal = document.getElementById('project-modal');
   const closeModalBtn = document.getElementById('close-modal-btn');
   const dialog = createDialog(modal, closeModalBtn, [
     document.getElementById('scroll-main'), document.getElementById('hud'), document.getElementById('preferences-controls')
   ], { onClose() {
     document.title = pageTitle;
-    portfolioRouter?.navigate({ type: 'section', id: 'projects' }, { replace: true, applyRoute: false });
+    portfolioRouter?.navigate({ type: 'section', id: returnSection }, { replace: true, applyRoute: false });
   } });
   portfolioDialogs.push(dialog);
   
@@ -876,7 +879,7 @@ function setupProjectModals() {
   const modalStack = document.getElementById('modal-project-stack');
   const modalGithub = document.getElementById('modal-project-github');
   
-  blueprintCards.forEach(card => {
+  cards.forEach(card => {
     const trigger = card.querySelector('button');
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-controls', modal.id);
@@ -889,6 +892,7 @@ function setupProjectModals() {
       const specs = projectSpecs[projId];
       
       if (specs) {
+        returnSection = card.closest('.portfolio-section').id;
         modalBadge.textContent = specs.badge;
         modalTitle.textContent = specs.title.toUpperCase();
         modal.querySelector('.spec-left h4').textContent = `// ${specs.detailsLabel || 'DESIGN DETAILS'}`;
@@ -903,21 +907,24 @@ function setupProjectModals() {
           modalStack.appendChild(b);
         });
         
-        modalGithub.href = specs.github || card.querySelector('.project-case-link').href;
+        modalGithub.href = specs.github || card.querySelector('.publication-actions a').href;
         const buttonSpan = modalGithub.querySelector('span');
         if (buttonSpan) {
           buttonSpan.textContent = specs.buttonText || "GITHUB REPOSITORY";
         }
         
         document.title = `${specs.title} | Bilal Hasan`;
-        document.getElementById('copy-project-link').dataset.shareId = projId;
+        const copyLink = document.getElementById('copy-project-link');
+        copyLink.dataset.shareId = projId;
+        copyLink.textContent = returnSection === 'research' ? 'COPY LINK' : 'COPY PROJECT LINK';
         document.getElementById('project-share-status').textContent = '';
         dialog.open(trigger);
         flipText(modalTitle, specs.title);
       }
     };
     projectRoutes.set(projId, open);
-    card.addEventListener('click', () => {
+    const opener = card.matches('.publication') ? trigger : card;
+    opener.addEventListener('click', () => {
       if (portfolioRouter) portfolioRouter.navigate({ type: 'project', id: projId });
       else open();
     });

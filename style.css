@@ -481,7 +481,6 @@ body.loading-state {
 .font-extrabold { font-weight: 800; }
 .max-w-xl { max-w: 36rem; }
 .mb-6 { margin-bottom: 24px; }
-.mt-4 { margin-top: 16px; }
 .print-leadership-item { margin-top: 6px; }
 .contact-honeypot { display: none; }
 #modal-story-tags { margin-top: 20px; }
@@ -987,6 +986,63 @@ body.loading-state {
 .project-blueprint-card:hover .project-inspect-btn {
   color: #ffffff;
   transform: translateX(4px);
+}
+
+/* Research & Publications */
+#research .section-header { margin-bottom: 28px; }
+
+.publication {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(24px, 2.5vw, 40px);
+  align-items: center;
+  background: rgba(6, 12, 26, 0.88);
+}
+
+.paper-preview {
+  display: block;
+  width: min(100%, 260px);
+  justify-self: center;
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: var(--transition-fast);
+}
+
+.paper-preview:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--cyan-glow); }
+.publication img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.publication-type { font-size: 11px; letter-spacing: 0.08em; line-height: 1.6; }
+.publication h3 { text-wrap: balance; margin-top: 10px; font: 700 clamp(26px, 2.4vw, 36px)/1.15 var(--font-display); }
+.publication-byline { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+.publication-summary { margin-top: 18px; font-size: 15px; line-height: 1.65; }
+.publication-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.publication-actions .btn { justify-content: center; padding: 12px 18px; min-height: 44px; font-size: 12px; }
+
+.journalism { margin-top: 20px; padding: 20px; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
+.journalism h3 { font-size: 20px; line-height: 1.3; }
+.journalism .publication-actions { margin-top: 8px; gap: 20px; }
+.journalism .publication-actions > * { font-size: 11px; font-weight: bold; padding-block: 10px; }
+.journalism button { background: transparent; border: 0; color: var(--text-primary); cursor: pointer; }
+.journalism button:hover { text-decoration: underline; }
+
+@media (max-width: 767px) {
+  .publication { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 20px; }
+  .publication:not(.journalism) { grid-template-columns: 34% minmax(0, 1fr); gap: 16px; }
+  .publication:not(.journalism) .publication-body { display: contents; }
+  .paper-header h3 { font-size: clamp(18px, 5.3vw, 26px); margin-top: 6px; }
+  .publication-byline { font-size: 12px; line-height: 1.5; margin-top: 8px; }
+  .publication-summary, .publication-actions { grid-column: 1 / -1; margin-top: 0; }
+  .publication-summary { font-size: 14px; }
+  .paper-preview { width: min(100%, 162px); }
+  .publication-type { font-size: 10px; }
+  .publication-actions .btn { flex: 1 0 auto; padding-inline: 12px; font-size: 11px; }
+  .journalism img { max-height: 180px; object-fit: cover; }
+}
+
+/* Keep the PDF actions above the fixed pause button on short phones. */
+@media (max-width: 767px) and (max-height: 740px) {
+  .publication-summary { order: 1; }
+  .publication-actions .btn { padding-inline: 6px; }
 }
 
 /* 3.5 STORIES SECTION (Blog / Flight Journal) */
@@ -2113,7 +2169,7 @@ body.animations-paused *, body.animations-paused *::before, body.animations-paus
   .brand-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   .mobile-nav-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; margin-left: auto; background: transparent; border: 1px solid var(--border-glass); border-radius: 6px; color: var(--text-primary); cursor: pointer; }
   .hud-nav { position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px; border: 1px solid var(--border-glass); border-radius: 12px; background: rgba(6, 12, 26, 0.98); visibility: hidden; opacity: 0; max-height: 0; overflow: hidden; pointer-events: none; }
-  .hud-nav.mobile-open { visibility: visible; opacity: 1; max-height: min(70dvh, 480px); overflow-y: auto; pointer-events: auto; }
+  .hud-nav.mobile-open { visibility: visible; opacity: 1; max-height: min(80dvh, 510px); overflow-y: auto; pointer-events: auto; }
   .hud-nav .nav-btn { min-height: 44px; padding: 12px 14px; }
 }
 @media (max-width: 767px) {
@@ -2336,125 +2392,6 @@ body.animations-paused *, body.animations-paused *::before, body.animations-paus
   color: var(--text-secondary);
 }
 
-/* Rich Link Preview Container */
-.link-preview-box {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  background: rgba(4, 12, 28, 0.25);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.3s ease;
-  max-width: 550px;
-}
-
-.link-preview-box:hover {
-  border-color: rgba(0, 255, 255, 0.25);
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.08);
-  background: rgba(4, 12, 28, 0.35);
-}
-
-.link-preview-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 11px;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-}
-
-.link-preview-header svg {
-  width: 14px;
-  height: 14px;
-}
-
-.link-preview-body {
-  display: flex;
-  gap: 16px;
-  padding: 16px;
-  align-items: center;
-}
-
-.link-preview-image-container {
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.link-preview-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.link-preview-content {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex-grow: 1;
-}
-
-.link-preview-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-}
-
-.link-preview-text {
-  font-size: 11px;
-  color: var(--text-secondary);
-  line-height: 1.4;
-  margin-bottom: 4px;
-}
-
-.link-preview-url {
-  font-size: 11px;
-  color: var(--cyan);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-}
-
-.link-preview-url svg {
-  width: 12px;
-  height: 12px;
-}
-
-/* Custom CSS Google Logo Gradient */
-.google-gradient-logo {
-  background: linear-gradient(135deg, #34a853, #fbbc05, #ea4335, #4285f4);
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 32px;
-  font-weight: 800;
-  font-family: var(--font-display);
-}
-
-
-
-
-
-
-
-
-
 /* ==========================================
    REDUCED MOTION
    Stills decorative CSS animation (radar sweeps, pulses, blinks)
@@ -2514,6 +2451,9 @@ body.animations-paused *, body.animations-paused *::before, body.animations-paus
 }
 .cricket-feature { display: flex; flex-direction: column; padding: 0; }
 .cricket-hero { order: -1; border-top: 0; border-bottom: 1px solid var(--border-glass); }
+@media (min-width: 1200px) and (max-width: 1259px) {
+  .clock-time, .clock-label { display: none; }
+}
 @media (min-width: 1200px) and (max-width: 1399px) {
   .hud-nav { gap: 4px; }
   .hud-nav .nav-btn { flex-shrink: 0; padding-inline: 5px; }

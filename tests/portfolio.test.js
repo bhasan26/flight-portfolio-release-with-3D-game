@@ -101,6 +101,7 @@ test('Escape closes an open dialog even if browser focus moves to the document',
 
 test('direct project and story links populate the right dialog and close without losing context', t => {
   for (const [hash, modalId, expectedTitle, section] of [
+    ['#project/whitworthian', 'project-modal', 'NWC Basketball Feature | Bilal Hasan', 'research'],
     ['#project/coverage-guard', 'project-modal', 'Coverage Guard — Cal Hacks 13.0 | Bilal Hasan', 'projects'],
     ['#story/cal-hacks-13', 'story-modal', 'Cal Hacks 13.0: Building Coverage Guard | Bilal Hasan', 'stories'],
     ['#story/cal-hacks-12', 'story-modal', 'Cal Hacks 12.0: Voice-First Learning with Braillience | Bilal Hasan', 'stories'],
@@ -122,12 +123,34 @@ test('direct project and story links populate the right dialog and close without
   }
 });
 
+test('Research has its own navigation target and links open independently of the summary', t => {
+  const window = app(t);
+  const { document } = window;
+  window.app.setupStaticActions();
+  window.app.setupScrollControls();
+  window.app.setupProjectModals();
+  window.app.setupPortfolioRoutes();
+  document.querySelector('[data-section="research"]').click();
+  assert.equal(window.scrolledTo, 'research');
+  assert.equal(document.querySelectorAll('#projects [data-project="facial-recognition-security"]').length, 0);
+  const links = document.querySelectorAll('#research a');
+  assert.ok(links.length);
+  for (const link of links) {
+    link.addEventListener('click', event => event.preventDefault());
+    link.click();
+    assert.equal(window.location.hash, '#research');
+    assert.equal(document.getElementById('project-modal').getAttribute('aria-hidden'), 'true');
+  }
+});
+
 test('the research card and its shared summary open the same PDF', t => {
   const window = app(t, { hash: '#project/facial-recognition-security' });
   window.app.setupProjectModals();
   window.app.setupPortfolioRoutes();
   const { document } = window;
-  const paper = document.querySelector('[data-project="facial-recognition-security"] a');
+  const paper = document.querySelector('#research .paper-preview');
+  assert.ok(paper.querySelector('img[alt]'));
+  assert.equal(paper.href, document.querySelector('#research .publication-actions a').href);
   const action = document.getElementById('modal-project-github');
   assert.match(paper.href, /\.pdf$/);
   assert.equal(action.href, paper.href);
@@ -135,6 +158,7 @@ test('the research card and its shared summary open the same PDF', t => {
   assert.match(document.querySelector('#project-modal .spec-left h4').textContent, /RESEARCH SUMMARY/);
 
   document.getElementById('close-modal-btn').click();
+  assert.equal(window.location.hash, '#research');
   document.querySelector('[data-project="braillience"] button').click();
   assert.match(action.href, /github\.com/);
   assert.match(document.querySelector('#project-modal .spec-left h4').textContent, /DESIGN DETAILS/);
